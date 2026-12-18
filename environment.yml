@@ -1,0 +1,69 @@
+name: archaeo
+channels:
+  - conda-forge
+dependencies:
+  # Core
+  # Verified interpreter: 3.11 (3.11.16 locally).
+  - python=3.11
+  - ipykernel
+  - pyyaml
+  - pillow
+  - pytest
+  - ruff
+  # Scientific Python stack
+  - numpy
+  - pandas
+  - scipy
+  - scikit-learn       # includes decomposition, preprocessing, metrics
+  - lightgbm
+  - joblib
+  - threadpoolctl
+  - tqdm
+
+
+  # Geospatial data and rasters
+  - geopandas
+  - rasterio
+  - shapely
+  - pyproj
+  - proj
+  - richdem
+  - contextily
+  - geodatasets
+  - laspy              # for reading LiDAR point clouds (stage 5)
+
+  # Road network / graph analysis
+  - osmnx              # download/process street networks (stage 3.5)
+  - networkx           # graph analysis of roads
+
+  # Google Earth Engine
+  - earthengine-api
+
+  # Mapping & visualization
+  - matplotlib
+  - seaborn
+  - folium             # point & heatmap rendering on interactive maps (stage 7)
+  - jupyterlab
+
+  # Networking, I/O and utilities
+  - requests
+  - requests-oauthlib
+  - oauthlib
+  - python-dotenv
+  - fiona              # file format support for geopandas
+  - pyogrio            # faster IO for geopandas
+
+  # GPT-Vision / OpenAI
+  - openai
+
+  # pip-only packages
+  - pip
+  - pip:
+      - kaggle          # Kaggle API client
+      - earthpy         # extra geospatial utilities
+      - tqdm-joblib
+      - py7zr
+      - kagglehub
+      - polars
+      - pyarrow
+      - mlflow

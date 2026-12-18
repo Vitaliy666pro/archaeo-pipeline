@@ -1,0 +1,6 @@
+{
+  "redacted": true,
+  "source_commit": "4cd31a7e6e60a939c35719de09eb17a8cb483fcd",
+  "artifact_count": 88,
+  "note": "The detailed path and SHA-256 manifest is kept in the private repository only: historical candidate filenames contain LiDAR tile names that can be joined to the source inventory to recover locations."
+}

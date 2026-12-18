@@ -1,0 +1,294 @@
+{
+  "protocol": {
+    "name": "matched-only grouped five-fold OOF on the non-LiDAR training partition",
+    "split_seed": 42,
+    "rows": 55547,
+    "positive_tiles": 332,
+    "rows_excluded_unmatched": 5000,
+    "positive_tiles_excluded_unmatched": 0,
+    "distance": "haversine great-circle km between WGS84 tile centroids"
+  },
+  "parameters": {
+    "model_params": {
+      "n_estimators": 150,
+      "is_unbalance": true,
+      "random_state": 42,
+      "reg_alpha": 1.0,
+      "reg_lambda": 1.0,
+      "min_gain_to_split": 0.0,
+      "max_depth": 8,
+      "subsample": 0.8,
+      "colsample_bytree": 0.8,
+      "verbosity": -1,
+      "n_jobs": 2
+    },
+    "base_features": [
+      "drainage_density",
+      "dist_to_mountain_m",
+      "dist_to_river_m",
+      "mean_elev_m",
+      "mean_slope_deg",
+      "drainage_density_m",
+      "tri",
+      "twi",
+      "curv_plan",
+      "curv_prof",
+      "clay_0_5cm",
+      "ph_h2o_0_5cm",
+      "soc_0_5cm"
+    ],
+    "embedding_components": 7,
+    "negative_ratio": 2,
+    "downsample_seed": 42,
+    "variants": [
+      "full",
+      "without_embeddings",
+      "embeddings_only"
+    ]
+  },
+  "variants": {
+    "full": {
+      "rows": 55547,
+      "known_site_tiles": 332,
+      "roc_auc": 0.881773439861047,
+      "average_precision": 0.057155423248163105
+    },
+    "without_embeddings": {
+      "rows": 55547,
+      "known_site_tiles": 332,
+      "roc_auc": 0.872378893460285,
+      "average_precision": 0.052101597337372386
+    },
+    "embeddings_only": {
+      "rows": 55547,
+      "known_site_tiles": 332,
+      "roc_auc": 0.6000015819867353,
+      "average_precision": 0.008521817666028945
+    }
+  },
+  "baselines": {
+    "nearest_positive": {
+      "rows": 55547,
+      "known_site_tiles": 332,
+      "roc_auc": 0.9378386679017072,
+      "average_precision": 0.1375586996032626
+    }
+  },
+  "availability_indicator": {
+    "description": "score 1 if the tile has a verified embedding match, else 0",
+    "all_rows": {
+      "rows": 60547,
+      "known_site_tiles": 332,
+      "roc_auc": 0.5415178942124055,
+      "average_precision": 0.005976920445748646,
+      "unmatched_negatives": 5000
+    }
+  },
+  "folds": [
+    {
+      "fold": 1,
+      "train_rows": 44390,
+      "eval_rows": 11157,
+      "eval_positives": 84,
+      "fit_rows_after_downsampling": 744,
+      "variants": {
+        "full": {
+          "rows": 11157,
+          "known_site_tiles": 84,
+          "roc_auc": 0.758853582072222,
+          "average_precision": 0.02082922784616293
+        },
+        "without_embeddings": {
+          "rows": 11157,
+          "known_site_tiles": 84,
+          "roc_auc": 0.7511955292367105,
+          "average_precision": 0.01906970794437359
+        },
+        "embeddings_only": {
+          "rows": 11157,
+          "known_site_tiles": 84,
+          "roc_auc": 0.5630372893309767,
+          "average_precision": 0.010014109325040748
+        }
+      },
+      "baselines": {
+        "nearest_positive": {
+          "rows": 11157,
+          "known_site_tiles": 84,
+          "roc_auc": 0.842402476207678,
+          "average_precision": 0.0584077371949368
+        },
+        "river_distance": {
+          "rows": 11157,
+          "known_site_tiles": 84,
+          "roc_auc": 0.47772681726894684,
+          "average_precision": 0.007146972590594972
+        }
+      }
+    },
+    {
+      "fold": 2,
+      "train_rows": 44498,
+      "eval_rows": 11049,
+      "eval_positives": 149,
+      "fit_rows_after_downsampling": 549,
+      "variants": {
+        "full": {
+          "rows": 11049,
+          "known_site_tiles": 149,
+          "roc_auc": 0.8941703097099932,
+          "average_precision": 0.10371752188330646
+        },
+        "without_embeddings": {
+          "rows": 11049,
+          "known_site_tiles": 149,
+          "roc_auc": 0.8834363647558647,
+          "average_precision": 0.10826698988848497
+        },
+        "embeddings_only": {
+          "rows": 11049,
+          "known_site_tiles": 149,
+          "roc_auc": 0.6198931716027338,
+          "average_precision": 0.020157020430005022
+        }
+      },
+      "baselines": {
+        "nearest_positive": {
+          "rows": 11049,
+          "known_site_tiles": 149,
+          "roc_auc": 0.9569056708330768,
+          "average_precision": 0.20602167834041343
+        },
+        "river_distance": {
+          "rows": 11049,
+          "known_site_tiles": 149,
+          "roc_auc": 0.44465088356628285,
+          "average_precision": 0.012466856766734126
+        }
+      }
+    },
+    {
+      "fold": 3,
+      "train_rows": 44498,
+      "eval_rows": 11049,
+      "eval_positives": 18,
+      "fit_rows_after_downsampling": 942,
+      "variants": {
+        "full": {
+          "rows": 11049,
+          "known_site_tiles": 18,
+          "roc_auc": 0.8367580253628663,
+          "average_precision": 0.008053417028203409
+        },
+        "without_embeddings": {
+          "rows": 11049,
+          "known_site_tiles": 18,
+          "roc_auc": 0.8233211454587577,
+          "average_precision": 0.0060932735448866356
+        },
+        "embeddings_only": {
+          "rows": 11049,
+          "known_site_tiles": 18,
+          "roc_auc": 0.6618418799544717,
+          "average_precision": 0.0029859966810522314
+        }
+      },
+      "baselines": {
+        "nearest_positive": {
+          "rows": 11049,
+          "known_site_tiles": 18,
+          "roc_auc": 0.9540612818420814,
+          "average_precision": 0.022758264346811916
+        },
+        "river_distance": {
+          "rows": 11049,
+          "known_site_tiles": 18,
+          "roc_auc": 0.5051521469797238,
+          "average_precision": 0.0018479219267253924
+        }
+      }
+    },
+    {
+      "fold": 4,
+      "train_rows": 44388,
+      "eval_rows": 11159,
+      "eval_positives": 35,
+      "fit_rows_after_downsampling": 891,
+      "variants": {
+        "full": {
+          "rows": 11159,
+          "known_site_tiles": 35,
+          "roc_auc": 0.9075332614167565,
+          "average_precision": 0.07535585953450476
+        },
+        "without_embeddings": {
+          "rows": 11159,
+          "known_site_tiles": 35,
+          "roc_auc": 0.9128242667077617,
+          "average_precision": 0.04977915172744945
+        },
+        "embeddings_only": {
+          "rows": 11159,
+          "known_site_tiles": 35,
+          "roc_auc": 0.6163327682745159,
+          "average_precision": 0.005788983570369054
+        }
+      },
+      "baselines": {
+        "nearest_positive": {
+          "rows": 11159,
+          "known_site_tiles": 35,
+          "roc_auc": 0.9699106179688703,
+          "average_precision": 0.21955976491447418
+        },
+        "river_distance": {
+          "rows": 11159,
+          "known_site_tiles": 35,
+          "roc_auc": 0.459329891611445,
+          "average_precision": 0.0029031264850940025
+        }
+      }
+    },
+    {
+      "fold": 5,
+      "train_rows": 44414,
+      "eval_rows": 11133,
+      "eval_positives": 46,
+      "fit_rows_after_downsampling": 858,
+      "variants": {
+        "full": {
+          "rows": 11133,
+          "known_site_tiles": 46,
+          "roc_auc": 0.9418629730863801,
+          "average_precision": 0.11385155463049752
+        },
+        "without_embeddings": {
+          "rows": 11133,
+          "known_site_tiles": 46,
+          "roc_auc": 0.9389963176614993,
+          "average_precision": 0.08460734622333077
+        },
+        "embeddings_only": {
+          "rows": 11133,
+          "known_site_tiles": 46,
+          "roc_auc": 0.5300753722534421,
+          "average_precision": 0.005892785780523246
+        }
+      },
+      "baselines": {
+        "nearest_positive": {
+          "rows": 11133,
+          "known_site_tiles": 46,
+          "roc_auc": 0.99140101411367,
+          "average_precision": 0.2907510284213579
+        },
+        "river_distance": {
+          "rows": 11133,
+          "known_site_tiles": 46,
+          "roc_auc": 0.48701279602825087,
+          "average_precision": 0.004401052488083078
+        }
+      }
+    }
+  ]
+}

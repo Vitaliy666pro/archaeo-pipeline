@@ -1,0 +1,266 @@
+{
+  "protocol": {
+    "name": "leave-one-region-out over the non-LiDAR tiles",
+    "split_seed": 42,
+    "rows": 76291,
+    "positive_tiles": 435,
+    "n_regions": 6,
+    "distance": "haversine great-circle km between WGS84 tile centroids",
+    "distance_feature": "dist_to_known_positive_km"
+  },
+  "parameters": {
+    "model_params": {
+      "n_estimators": 150,
+      "is_unbalance": true,
+      "random_state": 42,
+      "reg_alpha": 1.0,
+      "reg_lambda": 1.0,
+      "min_gain_to_split": 0.0,
+      "max_depth": 8,
+      "subsample": 0.8,
+      "colsample_bytree": 0.8,
+      "verbosity": -1,
+      "n_jobs": 2
+    },
+    "base_features": [
+      "drainage_density",
+      "dist_to_mountain_m",
+      "dist_to_river_m",
+      "mean_elev_m",
+      "mean_slope_deg",
+      "drainage_density_m",
+      "tri",
+      "twi",
+      "curv_plan",
+      "curv_prof",
+      "clay_0_5cm",
+      "ph_h2o_0_5cm",
+      "soc_0_5cm"
+    ],
+    "embedding_components": 7,
+    "negative_ratio": 2,
+    "downsample_seed": 42,
+    "variants": [
+      "full",
+      "without_embeddings",
+      "full_plus_distance"
+    ]
+  },
+  "regions": [
+    {
+      "region": "region_1",
+      "eval_rows": 3492,
+      "eval_positives": 188,
+      "train_rows": 72799,
+      "train_positives": 247,
+      "variants": {
+        "full": {
+          "rows": 3492,
+          "known_site_tiles": 188,
+          "roc_auc": 0.7153337669362732,
+          "average_precision": 0.12199290551025435
+        },
+        "without_embeddings": {
+          "rows": 3492,
+          "known_site_tiles": 188,
+          "roc_auc": 0.6770226933182216,
+          "average_precision": 0.11793065642976756
+        },
+        "full_plus_distance": {
+          "rows": 3492,
+          "known_site_tiles": 188,
+          "roc_auc": 0.7863566405646284,
+          "average_precision": 0.2141407672756478
+        }
+      },
+      "baselines": {
+        "nearest_positive": {
+          "rows": 3492,
+          "known_site_tiles": 188,
+          "roc_auc": 0.8595585299572406,
+          "average_precision": 0.2590352922659368
+        },
+        "river_distance": {
+          "rows": 3492,
+          "known_site_tiles": 188,
+          "roc_auc": 0.45641485497913553,
+          "average_precision": 0.05281665278973366
+        }
+      }
+    },
+    {
+      "region": "region_2",
+      "eval_rows": 9267,
+      "eval_positives": 194,
+      "train_rows": 67024,
+      "train_positives": 241,
+      "variants": {
+        "full": {
+          "rows": 9267,
+          "known_site_tiles": 194,
+          "roc_auc": 0.44715600041359826,
+          "average_precision": 0.018651197876937243
+        },
+        "without_embeddings": {
+          "rows": 9267,
+          "known_site_tiles": 194,
+          "roc_auc": 0.4120569583936024,
+          "average_precision": 0.017815446873529782
+        },
+        "full_plus_distance": {
+          "rows": 9267,
+          "known_site_tiles": 194,
+          "roc_auc": 0.6271757940462297,
+          "average_precision": 0.07590973523764247
+        }
+      },
+      "baselines": {
+        "nearest_positive": {
+          "rows": 9267,
+          "known_site_tiles": 194,
+          "roc_auc": 0.7646432544277175,
+          "average_precision": 0.11068199827220937
+        },
+        "river_distance": {
+          "rows": 9267,
+          "known_site_tiles": 194,
+          "roc_auc": 0.5377434008915088,
+          "average_precision": 0.024800337532091165
+        }
+      }
+    },
+    {
+      "region": "region_3",
+      "eval_rows": 1579,
+      "eval_positives": 0,
+      "train_rows": 74712,
+      "train_positives": 435,
+      "variants": {},
+      "baselines": {},
+      "note": "No positive tiles in the held-out region: ROC AUC is undefined."
+    },
+    {
+      "region": "region_4",
+      "eval_rows": 24721,
+      "eval_positives": 50,
+      "train_rows": 51570,
+      "train_positives": 385,
+      "variants": {
+        "full": {
+          "rows": 24721,
+          "known_site_tiles": 50,
+          "roc_auc": 0.9332511856025293,
+          "average_precision": 0.043507343529592284
+        },
+        "without_embeddings": {
+          "rows": 24721,
+          "known_site_tiles": 50,
+          "roc_auc": 0.9141445421750233,
+          "average_precision": 0.02335855184676911
+        },
+        "full_plus_distance": {
+          "rows": 24721,
+          "known_site_tiles": 50,
+          "roc_auc": 0.9678432167321955,
+          "average_precision": 0.24041108841340714
+        }
+      },
+      "baselines": {
+        "nearest_positive": {
+          "rows": 24721,
+          "known_site_tiles": 50,
+          "roc_auc": 0.9661870211989786,
+          "average_precision": 0.33866135281706206
+        },
+        "river_distance": {
+          "rows": 24721,
+          "known_site_tiles": 50,
+          "roc_auc": 0.39857403429127314,
+          "average_precision": 0.0016008585234923644
+        }
+      }
+    },
+    {
+      "region": "region_5",
+      "eval_rows": 32374,
+      "eval_positives": 2,
+      "train_rows": 43917,
+      "train_positives": 433,
+      "variants": {
+        "full": {
+          "rows": 32374,
+          "known_site_tiles": 2,
+          "roc_auc": 0.9923699493389349,
+          "average_precision": 0.0063050834120239214
+        },
+        "without_embeddings": {
+          "rows": 32374,
+          "known_site_tiles": 2,
+          "roc_auc": 0.9950265661682937,
+          "average_precision": 0.010156327790500847
+        },
+        "full_plus_distance": {
+          "rows": 32374,
+          "known_site_tiles": 2,
+          "roc_auc": 0.9998764364265414,
+          "average_precision": 0.3611111111111111
+        }
+      },
+      "baselines": {
+        "nearest_positive": {
+          "rows": 32374,
+          "known_site_tiles": 2,
+          "roc_auc": 0.9998455455331767,
+          "average_precision": 0.34090909090909094
+        },
+        "river_distance": {
+          "rows": 32374,
+          "known_site_tiles": 2,
+          "roc_auc": 0.7435669714568145,
+          "average_precision": 0.0001770678971663431
+        }
+      }
+    },
+    {
+      "region": "region_6",
+      "eval_rows": 4858,
+      "eval_positives": 1,
+      "train_rows": 71433,
+      "train_positives": 434,
+      "variants": {
+        "full": {
+          "rows": 4858,
+          "known_site_tiles": 1,
+          "roc_auc": 0.30183240683549517,
+          "average_precision": 0.00029481132075471697
+        },
+        "without_embeddings": {
+          "rows": 4858,
+          "known_site_tiles": 1,
+          "roc_auc": 0.44760140004117765,
+          "average_precision": 0.00037257824143070045
+        },
+        "full_plus_distance": {
+          "rows": 4858,
+          "known_site_tiles": 1,
+          "roc_auc": 0.302450072060943,
+          "average_precision": 0.00029507229271171436
+        }
+      },
+      "baselines": {
+        "nearest_positive": {
+          "rows": 4858,
+          "known_site_tiles": 1,
+          "roc_auc": 0.3829524397776405,
+          "average_precision": 0.000333555703802535
+        },
+        "river_distance": {
+          "rows": 4858,
+          "known_site_tiles": 1,
+          "roc_auc": 0.5777228742021825,
+          "average_precision": 0.0004873294346978557
+        }
+      }
+    }
+  ]
+}

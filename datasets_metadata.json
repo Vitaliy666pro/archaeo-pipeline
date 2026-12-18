@@ -1,0 +1,79 @@
+{
+    "mound_villages": {
+        "file": "mound_villages_acre.csv",
+        "description": "CSV of mound villages with UTM coordinates.",
+        "citation": "Source: Archaeological Institute, 2020"
+    },
+    "casarabe_sites": {
+        "file": "casarabe_sites_utm.csv",
+        "description": "CSV of Casarabe archaeological sites in UTM coordinates.",
+        "citation": "Source: Casarabe Survey Team, 2021"
+    },
+    "geoglyphs": {
+        "file": "amazon_geoglyphs_sites.csv",
+        "description": "Geoglyph sites in Amazon with latitude/longitude.",
+        "citation": "Jacobs, J. Q. (2023)"
+    },
+    "submit": {
+        "file": "submit.csv",
+        "description": "Archaeological site observations used in the three-class earthwork/ADE/other study.",
+        "citation": "Walker et al. (2023), PeerJ 11:e15137. DOI: 10.7717/peerj.15137",
+        "url": "https://peerj.com/articles/15137/"
+    },
+    "science_data": {
+        "file": "science.ade2541_data_s2.csv",
+        "description": "Forest plot metadata (Data S2), not archaeological-site labels. Contains plot owner/contact fields; do not redistribute the raw file.",
+        "citation": "Peripato et al. (2023), Science 382, 103\u2013109. DOI: 10.1126/science.ade2541",
+        "url": "https://doi.org/10.1126/science.ade2541"
+    },
+    "coords_prepared": {
+        "file": "coords_prepared.json",
+        "description": "Points collected via GPT deep-research query for archaeological objects in target countries.",
+        "citation": "Internal GPT DeepResearch 2025"
+    },
+    "hydrorivers": {
+        "file": "HydroRIVERS.gdb",
+        "description": "Global river hydrography and network routing dataset.",
+        "citation": "Lehner, B., Grill G. (2013). Hydrological Processes, 27(15):2171\u20132186.",
+        "url": "https://www.kaggle.com/datasets/ceeluna/hydrorivers-dataset"
+    },
+    "lidar_amazon": {
+        "file": "nasa-amazon-lidar-2008-2018",
+        "description": "LiDAR surveys over selected Amazon sites (2008\u20132018), processed into 1m DTMs.",
+        "citation": "NASA ORNL DAAC (2013). Shuttle Radar Topography Mission (SRTM) Global.",
+        "url": "https://www.kaggle.com/datasets/fnands/nasa-amazon-lidar-2008-2018"
+    },
+    "embeddings": {
+        "file": "major-tom-core-s2l1c-ssl4eo-amazonia-embeddings",
+        "description": "Major-TOM Core S2L1C SSL4EO embeddings for Amazonia satellite imagery.",
+        "citation": "Major-TOM/Core-S2L1C-SSL4EO (Hugging Face).",
+        "url": "https://www.kaggle.com/datasets/fnands/major-tom-core-s2l1c-ssl4eo-amazonia-embeddings/code"
+    },
+    "dem": {
+        "type": "url",
+        "source": "https://portal.opentopography.org/API/globaldem",
+        "description": "SRTM DEM data for elevation. NASA Shuttle Radar Topography Mission (SRTM)(2013). Shuttle Radar Topography Mission (SRTM) Global. Distributed by OpenTopography.",
+        "url": "https://doi.org/10.5069/G9445JDF"
+    },
+    "gedi-data": {
+        "type": "file",
+        "source": "/kaggle/input/gedi-cluster0-2019-2021/gedi_cluster0_2019_2021.geojson",
+        "description": "Exported from Google Drive to Kaggle as dataset. Code snippet to download the data is shared in notebook.",
+        "citation": "DOI: 10.5067/GEDI/GEDI02_A.002",
+        "url": "https://www.kaggle.com/datasets/ceeluna/gedi-cluster0-2019-2021"
+    },
+    "soilgrids-0-5cm": {
+        "type": "raster",
+        "source": "/path/to/soilgrids_0_5cm/*.tif",
+        "description": "SoilGrids 2.0: global gridded soil information (250m resolution) for 0\u20135 cm depth. Includes clay fraction (%), pH in H2O, and Soil Organic Carbon (g/kg). Reprojected to EPSG:4326 for compatibility with tile centroids.",
+        "citation": "Poggio et al. (2021), SoilGrids 2.0: producing soil information for the globe with machine learning. Soil, 7, 217\u2013240. https://doi.org/10.5194/soil-7-217-2021",
+        "url": "https://soilgrids.org"
+    },
+    "central_southamerica_roads": {
+        "type": "vector",
+        "source": "data/raw/datasets/GRIP4_region2.gdb",
+        "description": "Archived GRIP4_region2 road layer, used by the historical notebook. Source CRS EPSG:4326; reproject for the tile intersection filter.",
+        "citation": "Global Roads Inventory Project (GRIP4), historical archived layer; exact release license to be reviewed.",
+        "url": "https://www.globio.info/download-grip-dataset"
+    }
+}
