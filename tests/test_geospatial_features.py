@@ -1,6 +1,7 @@
 """Regression cases for spatial calculations; no external data or API calls."""
 
 import numpy as np
+import pandas as pd
 import pytest
 
 gpd = pytest.importorskip("geopandas")
@@ -85,7 +86,7 @@ def test_embedding_match_requires_real_footprint_overlap(tmp_path) -> None:
     out = match_tiles_to_embeddings(tiles, str(tmp_path))
     assert out["match_id"].iloc[0] == "near"
     assert out["footprint_verified"].iloc[0]
-    assert out["match_id"].iloc[1] is None
+    assert pd.isna(out["match_id"].iloc[1])
     assert np.isnan(out["dist_to_emb"].iloc[1])
     assert out.crs == tiles.crs
 
@@ -158,8 +159,11 @@ def test_tagged_tile_metadata_survives_geopackage_roundtrip(tmp_path) -> None:
     path = tmp_path / "tagged.gpkg"
     write_tagged_tiles(tagged, path)
     flattened = flatten_tile_hits_with_negatives(gpd.read_file(path))
-    assert flattened["source"].tolist() == ["survey", "catalog", None]
-    assert flattened["name"].tolist() == [None, "second", None]
+    assert flattened["source"].iloc[:2].tolist() == ["survey", "catalog"]
+    assert pd.isna(flattened["source"].iloc[2])
+    assert pd.isna(flattened["name"].iloc[0])
+    assert flattened["name"].iloc[1] == "second"
+    assert pd.isna(flattened["name"].iloc[2])
     assert flattened["longitude"].iloc[:2].tolist() == [.3, .8]
 
 
